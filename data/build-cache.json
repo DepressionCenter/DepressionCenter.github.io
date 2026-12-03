@@ -49,14 +49,14 @@
       "readme_etag": "\"1ef98cdea3a1c37f8be6709792f07c21704ca86f\""
     },
     "OffgridDev": {
-      "readme_etag": "\"3d1ba897e61e0e091b50fa222cf1a6df34486eab\""
+      "readme_etag": "\"c280ec67505db429065df16693f1648f42fe46e4\""
     },
     "ShareR": {
       "readme_etag": "\"949221dd489bcf56fa01ea258d591f752f9b61b9\""
     },
     "Sitenalyzer": {
       "image_sha": "a1f24a132d5522bfec3d5687ebe24c1f429af765",
-      "readme_etag": "\"328ab55205c17a918d6f6551c79536635f07cd29\"",
+      "readme_etag": "\"bfd0af5859b429bc7257015ef1350529aed74c7b\"",
       "thumb_sha": "bda622f4cb00f03c709fa7441ec742d3dbdd136b"
     },
     "SleepDataAutomation": {
@@ -70,7 +70,7 @@
     },
     "Yawnalyzer": {
       "image_sha": "ef03b509d70158faa73ef3562081b0f159814cd8",
-      "readme_etag": "\"680f2d6f6ffba4f74da6561ae22945cd51db9458\"",
+      "readme_etag": "\"d54f04f2bd991259bee9c48bdb96769d3da124d6\"",
       "thumb_sha": "ef03b509d70158faa73ef3562081b0f159814cd8"
     },
     "ZippyServe": {
