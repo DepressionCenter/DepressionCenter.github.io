@@ -49,10 +49,9 @@ extra R packages are needed.</p>
 <div class="markdown-heading" dir="auto"><h4 class="heading-element" dir="auto">Setting Up and Using ShareR</h4></div>
 <div class="markdown-heading" dir="auto"><h5 class="heading-element" dir="auto">Putting Up Your Own Copy</h5></div>
 <ol dir="auto">
-<li>Fork or copy this repository.</li>
-<li>In your repository's <strong>Settings &gt; Pages</strong>, choose to publish from the <code>main</code> branch, root folder. Make sure <strong>Enforce HTTPS</strong> is turned on.</li>
-<li>Add your organization's name to <code>CONFIG.TRUSTED_OWNERS</code> in <code>index.html</code>, so that repositories you publish don't show visitors an "unknown author" warning.</li>
-<li>That's it. There's no build step, no software to install, nothing to compile. Whatever is in the repository is exactly what gets published.</li>
+<li>Fork this repository. Keep <code>index.html</code> and <code>.nojekyll</code> at the root of the branch you want to publish.</li>
+<li>In <strong>Settings &gt; Pages</strong>, select <strong>Deploy from a branch</strong> as the source. Select <code>main</code> (or the branch with your copy), choose <strong>/(root)</strong>, and save. Enable <strong>Enforce HTTPS</strong> when available. <a target="_blank" href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" rel="nofollow noopener noreferrer">GitHub Pages setup</a></li>
+<li>Once deployment finishes, open the site URL under <strong>Settings &gt; Pages</strong> to check that ShareR loads. The repository already contains the files the site needs.</li>
 </ol>
 <div class="markdown-heading" dir="auto"><h4 class="heading-element" dir="auto">Requirements and Configuration</h4></div>
 <p dir="auto"><strong>For users:</strong> a current version of Chrome, Edge, Firefox, or Safari with WebAssembly enabled. Roughly 300 MB of free browser storage for the cached R engine and packages. No account, no login, no API key.</p>
@@ -81,15 +80,38 @@ extra R packages are needed.</p>
 <td>Path to the script to run or the URL to the script (if not using a repository)</td>
 <td>auto-detected (when using a repository)</td>
 </tr>
+<tr>
+<td><code>data</code></td>
+<td>Input files to load. Use paths relative to the repository or full file URLs. Separate files with commas or repeat <code>data</code>.</td>
+<td>ShareR looks for files referenced by the entry script in the repository, when available.</td>
+</tr>
+<tr>
+<td><code>packages</code></td>
+<td>Extra R package names to install, separated by commas.</td>
+<td>ShareR uses its required packages and the ones it detects in staged scripts.</td>
+</tr>
+<tr>
+<td><code>repos</code></td>
+<td>Extra URLs where ShareR can download browser-compatible R packages, separated by commas. Use an R package repository, such as an R-universe URL.</td>
+<td>ShareR uses its built-in package repositories.</td>
+</tr>
 </tbody>
 </table>
+<p dir="auto">Replace the placeholder paths and URLs in these query examples with your own.</p>
+<ul dir="auto">
+<li>Two repository files with a named entry script: <code>?repo=OWNER/REPO&amp;entry=report.R&amp;data=sample.csv,lookup.csv</code></li>
+<li>A remote file staged as <code>sample.csv</code>: <code>?data=https%3A%2F%2Fexample.org%2Fdownload%3Fid%3D123%26format%3Dcsv%7Csample.csv</code></li>
+<li>Extra packages and a package repository: <code>?packages=tibble,tidyr&amp;repos=https%3A%2F%2Ftidyverse.r-universe.dev</code></li>
+</ul>
+<p dir="auto">The rename form is <code>data=&lt;file URL&gt;|&lt;filename&gt;</code>. Encode the value before inserting it into the page URL. This protects characters such as <code>&amp;</code> and <code>#</code> inside the file URL. ShareR reads commas as list separators and the first pipe as the rename separator after decoding the query. If the file URL itself contains one of those characters, keep it percent-escaped inside the file URL before encoding the query value.</p>
 <p dir="auto">ShareR always runs the script automatically once it and its files are staged; use the <strong>Run</strong> button to run again manually.</p>
 <p dir="auto">With no URL parameters, ShareR opens an empty browser workspace. Drop files or a project folder into the main area, choose files with the Workspace controls, create a new script or data file, or open the included EMA-CleanR sample. The Files toolbar and each directory provide contextual create/upload actions. Files and directories can be moved by dragging them to another directory or with the keyboard-friendly Move action, computer files can be dropped directly into a target directory, and any file can be duplicated with an automatically numbered name. The tree also supports script switching and per-file replacement/restoration. The Current Script Inputs list follows supported file paths in the active editor text.</p>
 <p dir="auto"><strong>For repository authors:</strong> nothing is required. Optionally, include sample data for your script in your repo (preferably in a <code>data/</code> folder). Any files referenced by your script and hosted in the same repository will be loaded automatically.</p>
-<p dir="auto"><strong>For maintainers:</strong> all configuration lives in a single frozen <code>CONFIG</code> object at the top of <code>index.html</code>, including the pinned webR version, the package repository URL, size limits, and the trusted-owner allowlist. There are no secrets, no environment variables, and no build step. Editing <code>WEBR_VERSION</code> is the only supported way to upgrade the R engine, and doing so automatically invalidates the old cache.</p>
+<p dir="auto"><strong>For maintainers:</strong> the <code>CONFIG</code> object in <code>index.html</code> holds the pinned webR version, webR URLs, package repository URLs, and size limits. A standard deployment uses the values already in the repository.</p>
 <div class="markdown-heading" dir="auto"><h4 class="heading-element" dir="auto">Privacy, Security, and Accessibility</h4></div>
-<p dir="auto"><strong>Where your data goes:</strong> nowhere but your own computer. Files you open in ShareR are only ever processed inside your browser. They are never uploaded, and there is no server on the other end that could receive them, even if it wanted to. ShareR is built so that it technically cannot send your files out, and it doesn't use analytics or tracking cookies either.</p>
-<p dir="auto"><strong>What ShareR does reach out for:</strong> when you point it at a GitHub repository, it does contact GitHub to fetch that repository's files, which means GitHub can see which project you're running, the same as it would if you visited that page in your browser. ShareR also downloads the R software itself the first time you use it. None of this ever includes your own data. If you'd rather ShareR make no outside requests at all, you can use it with files from your computer once the R software is already cached.</p>
+<p dir="auto"><strong>Analysis files:</strong> ShareR processes scripts and data in your browser. Its file-opening and analysis code does not upload the files you select.</p>
+<p dir="auto"><strong>Network requests:</strong> ShareR fetches the R software, packages, and remote scripts or data that you ask it to open.</p>
+<p dir="auto"><strong>Website analytics:</strong> ShareR loads Google Analytics when the page runs on <code>code.depressioncenter.org</code>. Copies on other hostnames skip that setup. Analytics setup is separate from analysis-file processing.</p>
 <p dir="auto"><strong>On compliance:</strong> Always check with your IRB and your organization's cybersecurity or information assurance team before using this application with PHI or confidential data.</p>
 <p dir="auto"><strong>A note on running other people's code:</strong> ShareR can open and run any public GitHub repository. The code always runs safely inside your browser and can't reach the rest of your computer, but it can read any file you personally add to the page.</p>
 <p dir="auto"><strong>Accessibility:</strong> ShareR is built to work well with screen readers, keyboard-only navigation, and other assistive technology, aiming to meet the WCAG 2.2 AA accessibility standard.</p>
@@ -124,6 +146,7 @@ extra R packages are needed.</p>
 <li><a target="_blank" href="https://github.com/jonpyt" rel="nofollow noopener noreferrer">Jonas Thiemann</a> <a target="_blank" href="https://github.com/jonpyt" rel="nofollow noopener noreferrer">(@jonpyt)</a> - Reviewed the prism-code-editor integration and recommended accessibility and DOM-order improvements.</li>
 <li><a target="_blank" href="https://github.com/ub3dqy" rel="nofollow noopener noreferrer">Dima Mark (@ub3dqy)</a></li>
 <li><a target="_blank" href="https://github.com/O1sumitkumar" rel="nofollow noopener noreferrer">Sumeet Jha</a> <a target="_blank" href="https://github.com/O1sumitkumar" rel="nofollow noopener noreferrer">(@O1sumitkumar)</a></li>
+<li><a target="_blank" href="https://github.com/laozhej" rel="nofollow noopener noreferrer">Arataki (Nero) Asahi (@laozhej)</a></li>
 </ul>
 <div class="markdown-heading" dir="auto"><h5 class="heading-element" dir="auto">This work is based in part on the following projects, libraries and/or studies:</h5></div>
 <ul dir="auto">
