@@ -1001,6 +1001,30 @@
   {
     "default_branch": "main",
     "demo": "",
+    "description": "A lightweight JavaScript SQL engine for advanced analytics and statistics, right in your browser. No server required.",
+    "docs": "https://michmed.org/efdc-kb",
+    "featured": false,
+    "full_image": "",
+    "image_source": "placeholder",
+    "lab_name": "",
+    "lab_url": "",
+    "language": "JavaScript",
+    "license": "Apache-2.0",
+    "monogram": "T",
+    "name": "tallykeet",
+    "pushed_at": "2026-12-28T03:17:06Z",
+    "repo_url": "https://github.com/DepressionCenter/tallykeet",
+    "slug": "tallykeet",
+    "tags": [
+      "JavaScript"
+    ],
+    "thumb_image": "",
+    "topics": [],
+    "website": ""
+  },
+  {
+    "default_branch": "main",
+    "demo": "",
     "description": "TrackMaster is a membership tracking tool and CRM for research centers and institutes at the University of Michigan.",
     "docs": "https://michmed.org/trackmaster",
     "featured": false,
