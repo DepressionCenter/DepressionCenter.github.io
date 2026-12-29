@@ -10,7 +10,21 @@
 <p dir="auto">Tallykeet is designed to let you query local files, join tables, and calculate statistics without uploading your data.</p>
 <div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Quick Start Guide</h3></div>
 <ul dir="auto">
-<li>&lt; Short compile/run instructions, without too much detail &gt;</li>
+<li>Download a file from the <a target="_blank" href="https://github.com/DepressionCenter/tallykeet/tree/main/dist" rel="nofollow noopener noreferrer"><code>dist</code></a> folder. <code>tallykeet.js</code> is a module, and <code>tallykeet.iife.js</code> is a script that defines the global name <code>Tallykeet</code>. Each has a minified form that ends in <code>.min.js</code>.</li>
+<li>To try the engine without writing code, open <code>tests/browser/index.html</code> in a browser.</li>
+<li>Register an array of objects as a table, and query it with SQL:</li>
+</ul>
+<div class="highlight highlight-source-js notranslate position-relative overflow-auto" dir="auto"><pre><span class="pl-k">import</span> <span class="pl-kos">{</span> <span class="pl-v">Database</span> <span class="pl-kos">}</span> <span class="pl-k">from</span> <span class="pl-s">'./dist/tallykeet.js'</span><span class="pl-kos">;</span>
+
+<span class="pl-k">const</span> <span class="pl-s1">database</span> <span class="pl-c1">=</span> <span class="pl-k">new</span> <span class="pl-v">Database</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-s1">database</span><span class="pl-kos">.</span><span class="pl-en">register</span><span class="pl-kos">(</span><span class="pl-s">'readings'</span><span class="pl-kos">,</span> <span class="pl-kos">[</span>
+    <span class="pl-kos">{</span> <span class="pl-c1">participant</span>: <span class="pl-s">'P01'</span><span class="pl-kos">,</span> <span class="pl-c1">steps</span>: <span class="pl-c1">4200</span> <span class="pl-kos">}</span><span class="pl-kos">,</span>
+    <span class="pl-kos">{</span> <span class="pl-c1">participant</span>: <span class="pl-s">'P02'</span><span class="pl-kos">,</span> <span class="pl-c1">steps</span>: <span class="pl-c1">6100</span> <span class="pl-kos">}</span>
+<span class="pl-kos">]</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-s1">database</span><span class="pl-kos">.</span><span class="pl-en">querySync</span><span class="pl-kos">(</span><span class="pl-s">'SELECT participant, steps FROM readings ORDER BY steps DESC'</span><span class="pl-kos">)</span><span class="pl-kos">.</span><span class="pl-en">toRows</span><span class="pl-kos">(</span><span class="pl-kos">)</span><span class="pl-kos">;</span>
+<span class="pl-c">// [ { participant: 'P02', steps: 6100 }, { participant: 'P01', steps: 4200 } ]</span></pre></div>
+<ul dir="auto">
+<li>The engine runs a <code>SELECT</code> over tables, joins, and subqueries today. The <a target="_blank" href="https://github.com/DepressionCenter/tallykeet/blob/main/docs/usage.md" rel="nofollow noopener noreferrer">usage page</a> lists the parts of SQL that run and the ones that are not built yet.</li>
 </ul>
 <div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Documentation</h3></div>
 <ul dir="auto">

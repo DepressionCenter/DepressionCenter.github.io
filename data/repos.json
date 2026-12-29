@@ -1012,14 +1012,36 @@
     "license": "Apache-2.0",
     "monogram": "T",
     "name": "tallykeet",
-    "pushed_at": "2026-12-28T03:17:06Z",
+    "pushed_at": "2026-12-29T07:30:51Z",
     "repo_url": "https://github.com/DepressionCenter/tallykeet",
     "slug": "tallykeet",
     "tags": [
-      "JavaScript"
+      "JavaScript",
+      "data-analysis",
+      "data-annotation",
+      "data-cleaning",
+      "data-cleaning-and-preprocessing",
+      "in-memory-database",
+      "javascript-database"
     ],
     "thumb_image": "",
-    "topics": [],
+    "topics": [
+      "data-analysis",
+      "data-annotation",
+      "data-cleaning",
+      "data-cleaning-and-preprocessing",
+      "in-memory-database",
+      "javascript-database",
+      "javascript-sql",
+      "oracle-sql",
+      "postgressql",
+      "research-data",
+      "research-tools",
+      "sql",
+      "sql-query",
+      "sql-server",
+      "sqlite"
+    ],
     "website": ""
   },
   {
